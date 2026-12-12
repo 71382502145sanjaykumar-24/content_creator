@@ -14,14 +14,14 @@ The SEO score is a directional content heuristic, not a ranking prediction. Keyw
 
 ## Local setup
 
-1. Create a Firebase project and register a web app. Enable **Email/Password** and **Google** under Authentication → Sign-in method, and create a Firestore database. Add your production hostname to Authentication → Settings → Authorized domains before using Google sign-in there.
-2. Copy `.env.example` to `.env`. Fill in the Firebase web app values as `VITE_FIREBASE_*`. These are Firebase client configuration values, not admin credentials.
+1. The Firebase web app config for `content-creator-24sk16` is included in `src/firebase.js`, so the static frontend initializes without Netlify build-time variables. Firebase web config is public; authorization is enforced by Firebase Authentication and Firestore Security Rules. Optional `VITE_FIREBASE_*` values in `.env` override the defaults for another project.
+2. In Firebase Console, enable **Email/Password** and **Google** under Authentication → Sign-in method and create a Firestore database. Add your production hostname to Authentication → Settings → Authorized domains before using Google sign-in there.
 3. Configure the server:
    - Set `FIREBASE_PROJECT_ID`.
    - Provide server Application Default Credentials, or set `FIREBASE_SERVICE_ACCOUNT_JSON` to the service-account JSON encoded as one line. Keep this value private.
    - Set `AI_PROVIDER=gemini` and `GEMINI_API_KEY`, or use `AI_PROVIDER=openai` and `OPENAI_API_KEY`.
    - Set `TAVILY_API_KEY` to enable real web research. Other tools do not require it.
-4. Publish `firestore.rules` to the Firebase project (Firebase Console → Firestore → Rules, or Firebase CLI).
+4. Publish `firestore.rules` to the Firebase project (Firebase Console → Firestore → Rules, or Firebase CLI). Until the database exists and these rules are published, sign-in may work but saving and loading private content will fail.
 5. Install and start:
 
    ```sh
